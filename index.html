@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alcolock Key — SMS Communication & Consent</title>
+  <style>
+    :root {
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50:  #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: white;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 1.05rem;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    section {
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.25rem;
+      color: var(--slate-900);
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 8px;
+      display: inline-block;
+    }
+    section p {
+      margin: 8px 0;
+      color: var(--slate-700);
+    }
+    ol, ul {
+      color: var(--slate-700);
+      padding-left: 22px;
+    }
+    li { margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: "SFMono-Regular", "Consolas", "Menlo", monospace;
+      font-size: 0.9rem;
+      border: 1px solid var(--slate-200);
+    }
+    .callout {
+      background: #ecfdf5;
+      border-left: 4px solid var(--green);
+      padding: 14px 18px;
+      border-radius: 6px;
+      color: var(--slate-700);
+      margin: 14px 0;
+    }
+    .callout strong { color: var(--slate-900); }
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px;
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      text-align: center;
+      border-top: 1px solid var(--slate-200);
+    }
+    a { color: var(--green-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alcolock Key</h1>
+    <p>SMS Communication, Consent &amp; Privacy</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About this service</h2>
+      <p>
+        <strong>Alcolock Key</strong> is a B2B fleet management mobile application operated by
+        Zaldy. It allows authorized fleet drivers and managers to remotely lock and unlock
+        company-owned vehicles equipped with Teltonika GPS tracking devices.
+      </p>
+      <p>
+        SMS messages are used exclusively for <strong>machine-to-machine (M2M) communication</strong>
+        between our backend and the SIM cards installed inside fleet vehicles. End users
+        themselves do <em>not</em> receive promotional or marketing SMS.
+      </p>
+    </section>
+
+    <section>
+      <h2>Who receives our SMS messages</h2>
+      <p>
+        Our toll-free number sends and receives SMS to and from <strong>vehicle SIM cards</strong>
+        owned and provisioned by the fleet operator. These are not consumer phones. Each
+        SIM is associated to a Teltonika GPS tracker installed in a company vehicle.
+      </p>
+    </section>
+
+    <section>
+      <h2>How users provide their phone number and consent</h2>
+      <p>
+        Authorization to dispatch SMS commands to a vehicle is granted through a
+        <strong>dual-confirmation pairing flow</strong>:
+      </p>
+      <ol>
+        <li>
+          The driver or fleet manager opens the <strong>Alcolock Key</strong> mobile app and
+          authenticates using biometric verification (Face ID / fingerprint).
+        </li>
+        <li>
+          The user scans a QR code physically applied to the dashboard of the vehicle they
+          want to operate. This creates a pairing request in <em>Pending</em> status.
+        </li>
+        <li>
+          A tenant administrator reviews and approves the pairing request from the web portal
+          at <a href="https://app.alcolockitalia.com">app.alcolockitalia.com</a>. Only after
+          approval can SMS commands be dispatched to the paired vehicle SIM.
+        </li>
+        <li>
+          The vehicle SIM number is provisioned in our system <strong>by the fleet operator
+          itself</strong>, who owns and pays for the SIM contract.
+        </li>
+      </ol>
+      <div class="callout">
+        <strong>Audit trail.</strong> Every pairing, command and acknowledgment is logged and
+        retained. Users and administrators can review and revoke pairings at any time.
+      </div>
+    </section>
+
+    <section>
+      <h2>Type of messages and sample content</h2>
+      <p>Outbound messages from our toll-free number to vehicle SIMs are short Teltonika command strings, such as:</p>
+      <ul>
+        <li><span class="badge">setdigout 1 0</span> — engine immobilizer relay disengaged (vehicle unlocked)</li>
+        <li><span class="badge">setdigout 1 1</span> — engine immobilizer relay engaged (vehicle locked)</li>
+        <li><span class="badge">getinfo</span> — diagnostic poll requesting device status</li>
+      </ul>
+      <p>Inbound messages from vehicle SIMs to our toll-free number are device acknowledgments and status replies (e.g., <em>"setdigout: success"</em>).</p>
+    </section>
+
+    <section>
+      <h2>Message frequency</h2>
+      <p>
+        Messages are <strong>on-demand</strong>. Frequency is typically 1 to 5 SMS per vehicle
+        per day, triggered by user actions in the mobile app or by scheduled diagnostic
+        polling. There are no recurring or scheduled marketing messages.
+      </p>
+    </section>
+
+    <section>
+      <h2>Opt-out instructions</h2>
+      <p>
+        Although recipients are M2M endpoints (vehicle SIMs) and not human subscribers, we
+        honor standard opt-out keywords as a compliance measure. Replying with
+        <span class="badge">STOP</span> or <span class="badge">UNSUBSCRIBE</span> from any
+        recipient SIM will halt all further SMS to that number.
+      </p>
+      <p>
+        Fleet administrators can also revoke any pairing at any time from the web portal,
+        which immediately disables SMS dispatch to that vehicle.
+      </p>
+    </section>
+
+    <section>
+      <h2>Message and data rates</h2>
+      <p>
+        Standard message and data rates may apply, depending on the SIM contract terms in
+        place between the fleet operator and its mobile carrier. End-user mobile phones do
+        not receive these SMS and are not billed for them.
+      </p>
+    </section>
+
+    <section>
+      <h2>Privacy &amp; data protection</h2>
+      <p>
+        Personal data processed by Alcolock Key (driver identity, vehicle assignments,
+        unlock audit logs, GPS positions during active sessions) is handled in compliance
+        with the EU General Data Protection Regulation (GDPR).
+      </p>
+      <p>
+        For full details, see our
+        <a href="https://app.alcolockitalia.com/privacy">Privacy Policy</a>.
+        Phone numbers and SIM identifiers are never shared with third parties for marketing
+        purposes.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        For questions about this SMS program, opt-in, opt-out, or data privacy, contact:
+      </p>
+      <p>
+        <strong>Zaldy</strong><br />
+        Email: <a href="mailto:support@alcolockitalia.com">support@alcolockitalia.com</a><br />
+        Website: <a href="https://app.alcolockitalia.com">app.alcolockitalia.com</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Zaldy — Alcolock Key Fleet Management. All rights reserved.
+  </footer>
+</body>
+</html>
